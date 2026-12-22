@@ -15,7 +15,16 @@ You need Node.js 20 or newer and Chrome or Edge. The result is one HTML file; pr
 
 The checks themselves come from [axe-core](https://github.com/dequelabs/axe-core) by Deque (MPL-2.0). This project adds the words, the grouping, the checks by hand and the report. It is not connected with Deque.
 
-**In a build:** `CHROME_PATH=/path/to/chrome CI=1 npx github:peteti-avinash/plainaudit http://localhost:3000 -o report.html`
+**In GitHub Actions** (the job does not fail when problems are found; it only writes the report):
+
+```yaml
+- uses: peteti-avinash/plainaudit@v0.1.0
+  with: {url: "https://your-site.com"}
+- uses: actions/upload-artifact@v4
+  with: {name: accessibility-report, path: accessibility-report.html}
+```
+
+In other builds, set `CI=1` and, if Chrome is in an unusual place, `CHROME_PATH`.
 
 **[Pro](https://peteti-avinash.github.io/plainaudit/#pro)** adds your own brand, many pages, before and after, results of the checks by hand, PDF and CSV. The free tool stays free.
 

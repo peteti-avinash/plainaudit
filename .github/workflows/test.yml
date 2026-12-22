@@ -1,0 +1,12 @@
+name: test
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm test
+      - uses: ./
+        with: {url: test/bad.html, output: report.html}
+      - run: grep -q "Images have no text description" report.html

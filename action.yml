@@ -1,0 +1,14 @@
+name: PlainAudit accessibility report
+description: Writes an accessibility report that a client can read, for any page or preview address. Plain language, WCAG 2.2, honest limits.
+branding: {icon: file-text, color: blue}
+inputs:
+  url: {description: Page to check. A localhost address works if your site is running in the job., required: true}
+  output: {description: Name of the report file, default: accessibility-report.html}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: npm ci --omit=dev --silent --prefix "$GITHUB_ACTION_PATH"
+    - shell: bash
+      env: {PA_URL: "${{ inputs.url }}", PA_OUT: "${{ inputs.output }}"}
+      run: node "$GITHUB_ACTION_PATH/cli.js" "$PA_URL" -o "$PA_OUT" | tee -a "$GITHUB_STEP_SUMMARY"
