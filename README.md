@@ -1,6 +1,10 @@
 # PlainAudit
 
-Turns any web page into an accessibility report that a client can read. [See a sample](https://peteti-avinash.github.io/plainaudit/sample.html).
+Turns any web page into an accessibility report that a client can read.
+
+<img src="docs/report.png" width="640" alt="The start of a report: 6 kinds of problem in 46 places, what the report cannot say, and the first problem with an example of the fix">
+
+This is the start of its report on a page of the W3C's demo site. The [longer sample](https://peteti-avinash.github.io/plainaudit/sample.html) covers four pages under a studio's own name, which only the planned paid version does.
 
 ```
 npx github:peteti-avinash/plainaudit https://your-site.com
